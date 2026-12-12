@@ -1,9 +1,14 @@
 # Sprite Diffusion Research
 
-Research pipeline for turning a text description into a pixel-ish animated
-sprite. The repository deliberately treats acquisition, provenance,
-normalization, and evaluation as part of the model rather than as disposable
-preprocessing.
+I built a pipeline to test whether small diffusion models can turn text and action labels into transparent animated sprites. My starting target was eight 64×64 RGBA frames with consistent character shape and readable motion.
+
+**Example result:** The model reproduced the attack below after training on that character and action. This is a replay of a training example, not a new sprite generated from text. The [study gallery](docs/STUDY_GALLERY.md) also shows held-out cases and failed runs.
+
+| Source target | Model output |
+| --- | --- |
+| ![Fetid Rat attack target](docs/media/studies/01-fetid-rat-target-attack.png) | ![Fetid Rat attack replay](docs/media/studies/01-fetid-rat-generated-attack.png) |
+
+**Why it matters:** A sprite can look right in one frame and still fail as an animation. I kept the source clips, exact targets, and evaluation artifacts together so the results can be checked for motion, identity, and transparency.
 
 **[Visual study gallery](docs/STUDY_GALLERY.md)** ·
 **[Weight release guide](docs/WEIGHTS_RELEASE.md)** ·
